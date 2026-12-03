@@ -1,0 +1,16 @@
+management_listen: 10.200.60.4:8181
+apn: internet
+pfcp_listen: 10.200.70.2:8805
+pfcp_advertise: 10.200.70.2
+allowed_pgwc:
+- 10.200.70.1
+s5_gtpu_listen: 10.200.50.2:2152
+allowed_sgwu:
+- 10.200.50.1
+tunnel_name: bndinternet
+datapath_backend: userspace-development
+production: false
+ue_pool_prefix: 10.90.0.0/24
+ue_gateway: 10.90.0.1
+state_file: RUNDIR/pgw-u-internet.wal
+debug_listen: 127.0.0.1:6061

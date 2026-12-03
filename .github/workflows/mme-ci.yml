@@ -1,0 +1,37 @@
+name: MME CI
+
+on:
+  push:
+    paths:
+      - 'mme/**'
+      - '.github/workflows/mme-ci.yml'
+  pull_request:
+    paths:
+      - 'mme/**'
+      - '.github/workflows/mme-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: mme
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: mme/go.mod
+          cache: false
+      - name: Load kernel SCTP
+        run: sudo modprobe sctp
+      - name: Check formatting
+        run: test -z "$(gofmt -l .)"
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test -race ./...
+      - name: Build
+        run: make build

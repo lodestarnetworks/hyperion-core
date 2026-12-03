@@ -1,0 +1,93 @@
+{
+  "mme": {
+    "name": "boundary",
+    "group_id": 12,
+    "code": 1,
+    "drain_seconds": 0
+  },
+  "network": {
+    "s1_addresses": [
+      "10.200.10.2"
+    ],
+    "s11_address": "10.200.10.2",
+    "s1_port": 36412,
+    "s11_port": 2123
+  },
+  "operators": [
+    {
+      "name": "test",
+      "mcc": "001",
+      "mnc": "01",
+      "tacs": [
+        "1"
+      ],
+      "ims_voice_over_ps": true
+    }
+  ],
+  "diameter": {
+    "origin_host": "mme.localdomain",
+    "origin_realm": "localdomain",
+    "peers": [
+      {
+        "name": "test-hss",
+        "address": "127.0.0.1:13868",
+        "transport": "tcp"
+      }
+    ]
+  },
+  "gateways": {
+    "sgw": [
+      {
+        "name": "serving",
+        "address": "10.200.10.1"
+      }
+    ],
+    "pgw": [
+      {
+        "name": "internet",
+        "address": "10.200.20.2",
+        "apns": [
+          "internet"
+        ]
+      },
+      {
+        "name": "ims",
+        "address": "10.200.20.3",
+        "apns": [
+          "ims"
+        ]
+      }
+    ],
+    "echo_interval_sec": 10,
+    "t3_ms": 1000,
+    "n3": 2,
+    "restoration": "reattach"
+  },
+  "builtin_hss": {
+    "enabled": true,
+    "listen": "127.0.0.1:13868",
+    "database": "RUNDIR/synthetic-hss.json",
+    "equipment_database": ""
+  },
+  "eir": {
+    "enabled": false
+  },
+  "web": {
+    "listen": "127.0.0.1:18443",
+    "tls": "self-signed"
+  },
+  "state_dir": "RUNDIR/mme-state",
+  "log": {
+    "level": "debug",
+    "format": "text"
+  },
+  "lcs": {
+    "enabled": true,
+    "slg_listen": "127.0.0.2:3868",
+    "gmlc_peer_ip": "127.0.0.1",
+    "gmlc_host": "gmlc.localdomain",
+    "gmlc_realm": "localdomain",
+    "esmlc": "127.0.0.1:9082",
+    "esmlc_source": "127.0.0.2"
+  }
+}

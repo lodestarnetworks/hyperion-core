@@ -1,0 +1,80 @@
+{
+  "mlp": {
+    "listen_address": "127.0.0.1:19210",
+    "sync_wait_timeout": "35s",
+    "max_sync_wait_timeout": "60s",
+    "shutdown_timeout": "10s"
+  },
+  "retention": {
+    "request": "168h",
+    "result": "168h",
+    "purge_interval": "1h"
+  },
+  "diameter": {
+    "origin_host": "gmlc.localdomain",
+    "origin_realm": "localdomain",
+    "host_ip_address": "127.0.0.1",
+    "hss_realm": "localdomain",
+    "hss_host": "hss.localdomain",
+    "connection_timeout": "5s",
+    "request_timeout": "65s",
+    "reconnect_min": "1s",
+    "reconnect_max": "30s",
+    "watchdog_interval": "5s",
+    "watchdog_timeout": "5s",
+    "shutdown_timeout": "10s",
+    "peers": [
+      {
+        "name": "hss",
+        "address": "127.0.0.1:13869",
+        "transport": "tcp",
+        "expected_origin_host": "hss.localdomain",
+        "expected_origin_realm": "localdomain"
+      },
+      {
+        "name": "mme",
+        "address": "127.0.0.2:3868",
+        "transport": "tcp",
+        "expected_origin_host": "mme.localdomain",
+        "expected_origin_realm": "localdomain"
+      }
+    ]
+  },
+  "lrr": {
+    "enabled": false
+  },
+  "database": {
+    "busy_timeout": "5s",
+    "synchronous": "FULL",
+    "checkpoint_pages": 1000,
+    "path": "RUNDIR/synthetic.db"
+  },
+  "delivery": {
+    "enabled": false,
+    "max_attempts": 5,
+    "retry_backoff_min": "1s",
+    "retry_backoff_max": "5m",
+    "request_timeout": "10s"
+  },
+  "logging": {
+    "file": "RUNDIR/gmlc-runtime.log",
+    "level": "info"
+  },
+  "clients": [
+    {
+      "id": "fixture",
+      "bearer_token": "GENERATED_TEST_TOKEN",
+      "services": [
+        "immediate"
+      ],
+      "target_prefixes": [
+        "00101"
+      ],
+      "lcs_client_type": "value_added_services",
+      "lcs_privacy_check": "allowed_without_notification"
+    }
+  ],
+  "mlp_reporting": {
+    "enabled": false
+  }
+}

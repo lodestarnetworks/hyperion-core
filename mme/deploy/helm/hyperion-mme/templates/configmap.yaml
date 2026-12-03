@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "hyperion-mme.fullname" . }}
+  labels: {{- include "hyperion-mme.labels" . | nindent 4 }}
+data:
+  config.json: |
+{{ .Values.config | toPrettyJson | indent 4 }}

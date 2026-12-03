@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "hyperion-mme.fullname" . }}
+  labels: {{- include "hyperion-mme.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicas }}
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: {{- include "hyperion-mme.selector" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "hyperion-mme.labels" . | nindent 8 }}
+      annotations:
+        checksum/config: {{ .Values.config | toJson | sha256sum }}
+        {{- if .Values.multus.enabled }}
+        k8s.v1.cni.cncf.io/networks: {{ .Values.multus.networks | quote }}
+        {{- end }}
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: mme
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["run", "-config", "/etc/hyperion-mme/config.json"]
+          env:
+            - name: POD_IP
+              valueFrom: { fieldRef: { fieldPath: status.podIP } }
+            {{- if .Values.multus.enabled }}
+            - name: HYPERION_MME_INTERFACE
+              value: {{ .Values.multus.interface | quote }}
+            {{- end }}
+            {{- if .Values.adminPasswordHash }}
+            - name: HYPERION_MME_ADMIN_PASSWORD_HASH
+              valueFrom: { secretKeyRef: { name: {{ include "hyperion-mme.fullname" . }}, key: admin-password-hash } }
+            {{- end }}
+          ports:
+            - { name: s1-mme, containerPort: 36412, protocol: SCTP }
+            - { name: s11, containerPort: 2123, protocol: UDP }
+            - { name: s11u, containerPort: 2152, protocol: UDP }
+            - { name: web, containerPort: 8443, protocol: TCP }
+          livenessProbe:
+            httpGet: { path: /healthz, port: web, scheme: HTTPS }
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: { path: /readyz, port: web, scheme: HTTPS }
+            periodSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - { name: config, mountPath: /etc/hyperion-mme, readOnly: true }
+            - { name: state, mountPath: /var/lib/hyperion-mme }
+      volumes:
+        - name: config
+          configMap: { name: {{ include "hyperion-mme.fullname" . }} }
+        - name: state
+          {{- if .Values.persistence.enabled }}
+          persistentVolumeClaim: { claimName: {{ include "hyperion-mme.fullname" . }} }
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity: {{- toYaml . | nindent 8 }}
+      {{- end }}

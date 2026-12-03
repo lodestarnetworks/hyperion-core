@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "A URL to the JSON Schema for this object.",
+      "examples": [
+        "https://example.com/schemas/HealthOutputBody.json"
+      ],
+      "format": "uri",
+      "readOnly": true,
+      "type": "string"
+    },
+    "attached_ues": {
+      "format": "int64",
+      "type": "integer"
+    },
+    "connected_enbs": {
+      "format": "int64",
+      "type": "integer"
+    },
+    "s6a_connected": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string"
+    },
+    "uptime_seconds": {
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "required": [
+    "status",
+    "uptime_seconds",
+    "attached_ues",
+    "connected_enbs",
+    "s6a_connected"
+  ],
+  "type": "object"
+}

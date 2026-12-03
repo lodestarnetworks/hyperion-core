@@ -1,0 +1,8 @@
+apiVersion: v2
+name: hyperion-mme
+description: Hyperion MME - LTE Mobility Management Entity (S1-MME, S6a, S11) with web management UI
+type: application
+version: 1.3.0
+appVersion: "1.3.0"
+keywords: [lte, epc, mme, 3gpp, s1ap, cnf]
+home: https://lodestarnetworks.co.uk/

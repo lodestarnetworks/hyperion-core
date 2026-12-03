@@ -1,0 +1,41 @@
+{
+  "sls": {
+    "enabled": true,
+    "listen_address": "127.0.0.1",
+    "port": 9082,
+    "expected_ppid": 29,
+    "max_associations": 2,
+    "max_sessions": 128,
+    "session_timeout": "22s",
+    "max_message_size": 1048576,
+    "prune_interval": "500ms"
+  },
+  "positioning": {
+    "method": "gnss",
+    "agnss": {
+      "enabled": true
+    },
+    "otdoa": {
+      "enabled": false
+    },
+    "ecid": {
+      "enabled": false
+    },
+    "lppa_ecid": {
+      "enabled": false
+    },
+    "simulation": {
+      "enabled": false
+    }
+  },
+  "observability": {
+    "enabled": false,
+    "listen_address": "127.0.0.1",
+    "port": 9095
+  },
+  "service": {
+    "name": "lab-esmlc",
+    "log_level": "info",
+    "log_file": "RUNDIR/esmlc.log.json"
+  }
+}

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "hyperion-mme.fullname" . }}
+  labels: {{- include "hyperion-mme.labels" . | nindent 4 }}
+  {{- with .Values.service.annotations }}
+  annotations: {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ .Values.service.type }}
+  selector: {{- include "hyperion-mme.selector" . | nindent 4 }}
+  ports:
+    - { name: s1-mme, port: 36412, targetPort: s1-mme, protocol: SCTP }
+    - { name: s11, port: 2123, targetPort: s11, protocol: UDP }
+    - { name: s11u, port: 2152, targetPort: s11u, protocol: UDP }
+    - { name: web, port: 8443, targetPort: web, protocol: TCP }

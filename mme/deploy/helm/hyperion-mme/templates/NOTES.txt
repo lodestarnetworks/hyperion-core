@@ -1,0 +1,10 @@
+Hyperion MME {{ .Chart.AppVersion }} deployed as {{ include "hyperion-mme.fullname" . }}.
+
+  S1-MME  SCTP 36412   S11  UDP 2123   Web UI  https://<service-or-node>:8443/
+
+The worker nodes must have the kernel SCTP module loaded (modprobe sctp).
+{{- if .Values.multus.enabled }}
+The MME auto-detects its S1-MME/S11 address on interface {{ .Values.multus.interface }}.
+{{- else }}
+The MME advertises the pod IP; eNodeBs must be able to reach it (consider Multus).
+{{- end }}

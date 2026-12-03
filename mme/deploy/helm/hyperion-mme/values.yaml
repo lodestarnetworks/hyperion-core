@@ -1,0 +1,72 @@
+image:
+  repository: registry.example.com/hyperion-mme
+  tag: "1.3.0"
+  pullPolicy: IfNotPresent
+
+# One replica per MME. Scale out by installing further releases with a
+# different config.mme.code (MMEC) in the same config.mme.group_id (pool).
+replicas: 1
+
+# Optional admin password hash for the web UI (`hyperion-mme hash-password`).
+# Without one the UI starts with admin / admin and asks for a new password at
+# first sign-in, which is then kept on the persistent volume.
+adminPasswordHash: ""
+
+# Multus secondary network carrying S1-MME/S11. When enabled, the MME
+# auto-detects its address on the given interface (e.g. net1).
+multus:
+  enabled: false
+  networks: "s1-s11-net"
+  interface: net1
+
+service:
+  type: ClusterIP          # LoadBalancer with an SCTP-capable LB (e.g. MetalLB)
+  annotations: {}
+
+persistence:
+  enabled: true            # keeps the GTP restart counter, web UI password and TLS certificate
+  size: 1Gi
+  storageClass: ""
+
+serviceMonitor:
+  enabled: false
+  interval: 15s
+
+resources:
+  requests: { cpu: 250m, memory: 128Mi }
+  limits: { cpu: "2", memory: 1Gi }
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# MME configuration (rendered to config.json). See README for all fields.
+config:
+  mme: { name: hyperion-mme, group_id: 1, code: 1, relative_capacity: 255, max_ues: 100000, drain_seconds: 10 }
+  network: { s1_addresses: [auto], s1_port: 36412, s11_address: auto, s11_port: 2123, sctp_streams: 16 }
+  operators:
+    - name: Hyperion
+      mcc: "001"
+      mnc: "01"
+      tacs: ["1-100"]
+      network_full_name: Hyperion
+      network_short_name: Hyperion
+      ims_voice_over_ps: true
+      dns: ["1.1.1.1", "8.8.8.8"]
+  diameter:
+    origin_host: auto
+    origin_realm: auto
+    peers: [{ name: hss, address: "hss.core.svc:3868", transport: tcp, realm: "", host: "" }]
+    watchdog_sec: 30
+    request_timeout_ms: 3000
+  gateways:
+    sgw: [{ name: sgw-c, address: "10.0.0.10", priority: 0, weight: 100 }]
+    pgw: [{ name: pgw-c, address: "10.0.0.11", priority: 0, weight: 100 }]
+    echo_interval_sec: 30
+    t3_ms: 3000
+    n3: 3
+    use_subscribed_pgw: true
+    restoration: reattach
+  web: { listen: ":8443", tls: self-signed, admin_user: admin, session_hours: 12, metrics_public: true }
+  log: { level: info, format: json, buffer_lines: 2000 }
+  state_dir: /var/lib/hyperion-mme

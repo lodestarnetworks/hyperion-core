@@ -1,0 +1,7 @@
+Selected source from VectorCore MME is used under the Apache License, Version 2.0.
+The source was adapted to Hyperion MME's subscriber, Diameter, radio, and configuration interfaces.
+
+The IMS IPv6 policy reader and family selection originate in internal/s1ap/ims_ipv6_policy.go and pdn_address_policy.go.
+The cold recovery counter originates in internal/gtpv2/s11/recovery_counter.go.
+The SBc codec, APER helpers and identity types derive from VectorCore revision 7972da7b7b786f07e7dfd7dbe4d9c179c673d870, packages internal/sbcap, internal/asn1/aper and internal/s1ap/ies.
+See the adjacent LICENSE and the per-file notices.

@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "A URL to the JSON Schema for this object.",
+      "examples": [
+        "https://example.com/schemas/VersionOutputBody.json"
+      ],
+      "format": "uri",
+      "readOnly": true,
+      "type": "string"
+    },
+    "app_name": {
+      "type": "string"
+    },
+    "app_version": {
+      "type": "string"
+    },
+    "mcc": {
+      "type": "string"
+    },
+    "mmec": {
+      "format": "int32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "mmegi": {
+      "format": "int32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "mnc": {
+      "type": "string"
+    },
+    "origin_host": {
+      "type": "string"
+    },
+    "origin_realm": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "app_name",
+    "app_version",
+    "origin_host",
+    "origin_realm",
+    "mcc",
+    "mnc",
+    "mmegi",
+    "mmec"
+  ],
+  "type": "object"
+}
